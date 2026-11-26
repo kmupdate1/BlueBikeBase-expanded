@@ -58,6 +58,38 @@
     return box;
   }
 
+  function linkField(label, value) {
+    const box = field(label, value);
+
+    if (!value) return box;
+
+    try {
+      const url = new URL(value);
+
+      // 安全なHTTP・HTTPSリンクのみ許可
+      if (!['http:', 'https:'].includes(url.protocol)) {
+        return box;
+      }
+
+      const link = make('a', value, `
+        color:#8dcde8;
+        text-decoration:underline;
+        overflow-wrap:anywhere;
+      `);
+
+      link.href = url.href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+
+      box.lastElementChild.replaceChildren(link);
+
+    } catch {
+      // URLとして無効な場合は通常のテキスト表示
+    }
+
+    return box;
+  }
+
   function section(parent, title) {
     parent.append(
       make('h3', title, `
@@ -216,7 +248,7 @@
       grid.append(
         field('メールアドレス', row.email),
         field('活動地域', row.region),
-        field('Webサイト・GitHub', row.website),
+        linkField('Webサイト・GitHub', row.website),
         field('お問い合わせ種別', row.purpose)
       );
 
