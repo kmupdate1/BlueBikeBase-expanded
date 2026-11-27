@@ -372,7 +372,7 @@
       </p>
 
       <a class="invitation-link" href="/join/#contact">
-        LET'S TALK WITH US
+        LET'S CONTACT WITH US
         <span class="invitation-arrow" aria-hidden="true">→</span>
       </a>
     </div>
