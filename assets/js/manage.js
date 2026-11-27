@@ -90,6 +90,27 @@
     return box;
   }
 
+  function emailField(label, value) {
+    const box = field(label, value);
+    const email = String(value ?? '').trim();
+
+    if (!/^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(email)) {
+      return box;
+    }
+
+    const link = make('a', email, `
+      color:#8dcde8;
+      text-decoration:underline;
+      overflow-wrap:anywhere;
+    `);
+
+    link.href = 'mailto:' + encodeURIComponent(email);
+
+    box.lastElementChild.replaceChildren(link);
+
+    return box;
+  }
+
   function section(parent, title) {
     parent.append(
       make('h3', title, `
@@ -246,7 +267,7 @@
       `);
 
       grid.append(
-        field('メールアドレス', row.email),
+        emailField('メールアドレス', row.email),
         field('活動地域', row.region),
         linkField('Webサイト・GitHub', row.website),
         field('お問い合わせ種別', row.purpose)
