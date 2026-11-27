@@ -27,6 +27,8 @@
     position: relative;
     isolation: isolate;
     min-height: 650px;
+    min-height: 100vh;
+    min-height: 100svh;
     height: 78svh;
     max-height: 940px;
     display: flex;
