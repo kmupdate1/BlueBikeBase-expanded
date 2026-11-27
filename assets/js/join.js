@@ -129,3 +129,67 @@
 
  setup();
 })();
+
+/* BlueBikeBase — Hero Slideshow */
+
+(() => {
+    'use strict';
+
+    const slides = [
+        ...document.querySelectorAll('.join-hero > .hero-slide')
+    ];
+
+    if (slides.length < 2) return;
+
+    if (window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    ).matches) return;
+
+    const DISPLAY_TIME = 8000;
+    const FADE_TIME = 2000;
+
+    let current = 0;
+
+    async function nextSlide() {
+        const next = (current + 1) % slides.length;
+
+        const outgoing = slides[current];
+        const incoming = slides[next];
+
+        try {
+            await incoming.decode();
+        } catch {
+            setTimeout(nextSlide, DISPLAY_TIME);
+            return;
+        }
+
+        incoming.classList.add('is-incoming');
+
+        requestAnimationFrame(() => {
+            incoming.classList.add('is-active');
+
+            setTimeout(() => {
+
+                // 古い画像をアニメーションなしで非表示
+                outgoing.classList.add('no-transition');
+                outgoing.classList.remove('is-active');
+
+                // スタイルを確定させる
+                void outgoing.offsetWidth;
+
+                // 新しい画像の重なり順を戻す
+                incoming.classList.remove('is-incoming');
+
+                // 次回に備えてアニメーションを復元
+                outgoing.classList.remove('no-transition');
+
+                current = next;
+
+                setTimeout(nextSlide, DISPLAY_TIME);
+
+            }, FADE_TIME + 50);
+        });
+    }
+
+    setTimeout(nextSlide, DISPLAY_TIME);
+})();
